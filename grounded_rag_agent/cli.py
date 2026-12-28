@@ -223,7 +223,21 @@ def _cmd_serve(cfg: AppConfig, args: argparse.Namespace) -> int:
     return 0
 
 
+def _configure_console_streams() -> None:
+    """避免英文 Windows (cp1252/ascii) 控制台输出中文时触发 UnicodeEncodeError。"""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if not callable(reconfigure):
+            continue
+        encoding = (getattr(stream, "encoding", None) or "").lower()
+        if encoding in {"cp1252", "ascii", "ansi_x3.4-1968"}:
+            reconfigure(encoding="utf-8", errors="replace")
+        else:
+            reconfigure(errors="replace")
+
+
 def main(argv: Sequence[str] | None = None) -> int:
+    _configure_console_streams()
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
