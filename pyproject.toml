@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grounded-rag-agent"
+version = "0.1.0"
+description = "Zero-framework Hybrid RAG + ReAct Tool-Calling Agent with grounded citations, trace observability, and automated evaluation."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+keywords = ["rag", "agent", "llm", "bm25", "evaluation", "observability", "python", "cli"]
+dependencies = []
+
+[project.scripts]
+rag-agent = "grounded_rag_agent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["grounded_rag_agent*"]

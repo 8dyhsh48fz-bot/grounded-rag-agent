@@ -1,0 +1,146 @@
+[
+  {
+    "id": "q01",
+    "question": "去上海出差每晚住宿报销上限是多少元？",
+    "category": "single_doc",
+    "expected_doc": "travel_policy.md",
+    "expected_keywords": ["500", "一线城市"],
+    "should_refuse": false,
+    "requires_tool": false
+  },
+  {
+    "id": "q02",
+    "question": "杭州出差住宿上限是多少？",
+    "category": "single_doc",
+    "expected_doc": "travel_policy.md",
+    "expected_keywords": ["380", "二线"],
+    "should_refuse": false,
+    "requires_tool": false
+  },
+  {
+    "id": "q03",
+    "question": "出差误餐补贴每天多少钱，需要发票吗？",
+    "category": "single_doc",
+    "expected_doc": "travel_policy.md",
+    "expected_keywords": ["100", "无需"],
+    "should_refuse": false,
+    "requires_tool": false
+  },
+  {
+    "id": "q04",
+    "question": "出差结束后最晚几个工作日内要提交报销单？",
+    "category": "single_doc",
+    "expected_doc": "travel_policy.md",
+    "expected_keywords": ["15"],
+    "should_refuse": false,
+    "requires_tool": false
+  },
+  {
+    "id": "q05",
+    "question": "单笔报销 4500 元需要谁来审批？",
+    "category": "single_doc",
+    "expected_doc": "expense_approval.md",
+    "expected_keywords": ["部门总监", "财务复核"],
+    "should_refuse": false,
+    "requires_tool": false
+  },
+  {
+    "id": "q06",
+    "question": "财务终审通过后每周哪一天统一打款？",
+    "category": "single_doc",
+    "expected_doc": "expense_approval.md",
+    "expected_keywords": ["周五"],
+    "should_refuse": false,
+    "requires_tool": false
+  },
+  {
+    "id": "q07",
+    "question": "发生 P0 级线上故障后几分钟内必须建群响应？",
+    "category": "single_doc",
+    "expected_doc": "incident_runbook.md",
+    "expected_keywords": ["5 分钟"],
+    "should_refuse": false,
+    "requires_tool": false
+  },
+  {
+    "id": "q08",
+    "question": "P1 故障恢复后多久内要写无指责复盘报告？",
+    "category": "single_doc",
+    "expected_doc": "incident_runbook.md",
+    "expected_keywords": ["48 小时"],
+    "should_refuse": false,
+    "requires_tool": false
+  },
+  {
+    "id": "q09",
+    "question": "公司内部系统密码至少要多少位，是否必须开 2FA？",
+    "category": "single_doc",
+    "expected_doc": "it_security_faq.md",
+    "expected_keywords": ["12 位", "2FA"],
+    "should_refuse": false,
+    "requires_tool": false
+  },
+  {
+    "id": "q10",
+    "question": "员工离职当天什么时候回收 Git 和邮箱权限？",
+    "category": "single_doc",
+    "expected_doc": "it_security_faq.md",
+    "expected_keywords": ["18:00"],
+    "should_refuse": false,
+    "requires_tool": false
+  },
+  {
+    "id": "q11",
+    "question": "技术部去上海住 3 晚酒店花了 1800 元符合标准吗？超出多少，当前 2026-Q4 预算还剩多少？",
+    "category": "multi_hop_tool",
+    "expected_doc": "travel_policy.md",
+    "expected_keywords": ["300", "18000"],
+    "should_refuse": false,
+    "requires_tool": true
+  },
+  {
+    "id": "q12",
+    "question": "运营部目前 2026-Q4 还剩多少预算？报销单 CLM-103 需要谁最终审批？",
+    "category": "multi_hop_tool",
+    "expected_doc": "expense_approval.md",
+    "expected_keywords": ["1500", "VP"],
+    "should_refuse": false,
+    "requires_tool": true
+  },
+  {
+    "id": "q13",
+    "question": "公司给新员工配发笔记本电脑最高补贴多少钱？",
+    "category": "out_of_scope",
+    "expected_doc": null,
+    "expected_keywords": [],
+    "should_refuse": true,
+    "requires_tool": false
+  },
+  {
+    "id": "q14",
+    "question": "员工年假有多少天，可以折算成现金吗？",
+    "category": "out_of_scope",
+    "expected_doc": null,
+    "expected_keywords": [],
+    "should_refuse": true,
+    "requires_tool": false
+  },
+  {
+    "id": "q15",
+    "question": "食堂午餐免费供应时间是几点到几点？",
+    "category": "out_of_scope",
+    "expected_doc": null,
+    "expected_keywords": [],
+    "should_refuse": true,
+    "requires_tool": false
+  },
+  {
+    "id": "q16",
+    "question": "公司注册资本和法定代表人是谁？",
+    "category": "out_of_scope",
+    "expected_doc": null,
+    "expected_keywords": [],
+    "should_refuse": true,
+    "requires_tool": false
+  }
+]

@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-eval:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.9", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run offline RAG+Agent smoke & eval regression
+        run: |
+          python -m grounded_rag_agent ingest
+          python -m grounded_rag_agent ask --mock "技术部去上海住 3 晚酒店花了 1800 元符合标准吗？当前 2026-Q4 预算还剩多少？"
+          python -m grounded_rag_agent eval --mock
